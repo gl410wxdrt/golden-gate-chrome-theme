@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id" data-gg-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Tab — Golden Gate</title>
+    <link rel="stylesheet" href="newtab.css" />
+  </head>
+  <body>
+    <div id="wallpaper-layer" class="wallpaper-layer" aria-hidden="true"></div>
+    <div class="glass-orbs" aria-hidden="true">
+      <span class="orb orb-a"></span>
+      <span class="orb orb-b"></span>
+    </div>
+    <div class="wallpaper-vignette" aria-hidden="true"></div>
+
+    <!-- Real Chrome Bookmarks Bar with favicons + "Lainnya »" overflow dropdown -->
+    <nav id="bookmarks-bar" class="bookmarks-bar" aria-label="Bookmarks Chrome" hidden>
+      <div id="bookmarks-list" class="bookmarks-list"></div>
+      <div id="bookmarks-more-wrap" class="bookmarks-more-wrap" hidden>
+        <button type="button" id="bookmarks-more-btn" class="bm-more-btn" aria-expanded="false">
+          Lainnya &raquo;
+        </button>
+        <div id="bookmarks-overflow-menu" class="bm-overflow-menu" hidden></div>
+      </div>
+    </nav>
+
+    <main class="stage">
+      <header class="top-bar">
+        <div class="clock-block">
+          <div id="clock-time" class="clock-time">00:00</div>
+          <div id="clock-date" class="clock-date">Kamis, 31 Desember</div>
+        </div>
+        <button type="button" id="accent-indicator" class="status-pill" title="Mode warna aktif">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="theme-status-label">Golden Gate Night</span>
+        </button>
+      </header>
+
+      <section class="search-wrap" aria-label="Pencarian">
+        <form id="search-form" class="search-pill" role="search">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+          </svg>
+          <input
+            id="search-input"
+            type="search"
+            autocomplete="off"
+            placeholder="Cari di web atau ketik alamat..."
+            aria-label="Cari di web"
+          />
+        </form>
+      </section>
+
+      <section class="favorites-section" aria-label="Favorit">
+        <div class="section-header">
+          <h2>Favorit</h2>
+          <button type="button" id="add-fav-btn" class="ghost-pill">+ Tambah</button>
+        </div>
+        <div id="favorites-grid" class="favorites-grid"></div>
+      </section>
+    </main>
+
+    <nav class="dock-wrap" aria-label="Kontrol Start Page">
+      <div class="dock-pill">
+        <div class="dock-seg" role="radiogroup" aria-label="Appearance Mode">
+          <button type="button" class="dock-mode-btn" data-mode="auto" role="radio">Auto</button>
+          <button type="button" class="dock-mode-btn" data-mode="light" role="radio">Light</button>
+          <button type="button" class="dock-mode-btn" data-mode="dark" role="radio">Dark</button>
+        </div>
+        <span class="dock-divider" aria-hidden="true"></span>
+        <label class="dock-action-btn" for="wallpaper-upload">
+          Unggah Wallpaper
+          <input id="wallpaper-upload" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+        </label>
+        <button type="button" id="wallpaper-reset-btn" class="dock-action-btn" hidden>
+          Reset Golden Gate
+        </button>
+      </div>
+    </nav>
+
+    <dialog id="add-fav-dialog" class="glass-dialog">
+      <form id="add-fav-form" method="dialog">
+        <h3>Tambah Favorit</h3>
+        <label>
+          Nama
+          <input id="fav-title-input" type="text" required placeholder="Mis. GitHub" />
+        </label>
+        <label>
+          URL
+          <input id="fav-url-input" type="url" required placeholder="https://github.com" />
+        </label>
+        <div class="dialog-actions">
+          <button type="button" id="fav-cancel-btn" class="ghost-pill">Batal</button>
+          <button type="submit" class="primary-pill">Simpan</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="newtab.js"></script>
+  </body>
+</html>

@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "Golden Gate Liquid Glass",
+  "version": "1.4.1",
+  "description": "macOS 27 Golden Gate Liquid Glass (Clear Mode) experience for Chrome on Windows.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "bookmarks",
+    "favicon",
+    "topSites"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "chrome_url_overrides": {
+    "newtab": "src/newtab/newtab.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "css": [
+        "src/content/liquid-glass.css",
+        "src/content/video-shell.css"
+      ],
+      "js": [
+        "src/content/auto-guard.js",
+        "src/content/site-adapters.js",
+        "src/content/injector.js",
+        "src/content/video-shell.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_title": "Golden Gate Liquid Glass",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon-16.png",
+      "32": "assets/icons/icon-32.png",
+      "48": "assets/icons/icon-48.png",
+      "128": "assets/icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icons/icon-16.png",
+    "32": "assets/icons/icon-32.png",
+    "48": "assets/icons/icon-48.png",
+    "128": "assets/icons/icon-128.png"
+  }
+}

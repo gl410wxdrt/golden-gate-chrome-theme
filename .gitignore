@@ -1,0 +1,19 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies & Build
+node_modules/
+dist/
+build/
+
+# Chrome Extension Packaging Secrets
+*.crx
+*.pem
+*.zip
+
+# Local Environment
+.env
+.env.local

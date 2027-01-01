@@ -1,0 +1,374 @@
+/* Golden Gate Video Shell — v1.3 (Aligned YouTube Pill + Glass Drawer + Clean Mini-Guide) */
+
+:root[data-gg-active="true"] [data-gg-video-shell="true"] {
+  position: relative;
+  border-radius: var(--gg-radius-card, 18px) !important;
+  overflow: visible !important;
+  isolation: isolate;
+}
+
+:root[data-gg-active="true"] [data-gg-video-shell="true"] > video,
+:root[data-gg-active="true"] [data-gg-video-shell="true"] video.gg-video-target {
+  border-radius: var(--gg-radius-card, 18px) !important;
+  filter: none !important;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Sharp edges in fullscreen */
+:root[data-gg-active="true"] [data-gg-video-shell="true"]:fullscreen,
+:root[data-gg-active="true"] [data-gg-video-shell="true"]:-webkit-full-screen,
+:root[data-gg-active="true"] [data-gg-video-shell="true"].gg-is-fullscreen,
+:root[data-gg-active="true"] [data-gg-video-shell="true"]:fullscreen video,
+:root[data-gg-active="true"] [data-gg-video-shell="true"].gg-is-fullscreen video {
+  border-radius: 0 !important;
+}
+
+/* YouTube native control bar: 20px rounded rectangle glass, extra bottom room, thicker pill progress bar */
+:root[data-gg-active="true"] .html5-video-player .ytp-chrome-bottom {
+  left: 14px !important;
+  right: 14px !important;
+  bottom: 12px !important;
+  width: auto !important;
+  max-width: calc(100% - 28px) !important;
+  height: auto !important;
+  padding: 9px 16px 7px !important;
+  overflow: hidden !important;
+  border-radius: 20px !important;
+  background: radial-gradient(
+    ellipse 88% 76% at 50% 50%,
+    rgba(12, 16, 26, 0.10) 0%,
+    rgba(12, 16, 26, 0.20) 68%,
+    rgba(255, 255, 255, 0.12) 100%
+  ) !important;
+  backdrop-filter: blur(4px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(4px) saturate(135%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow:
+    inset 0 0 18px 2px rgba(255, 255, 255, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 8px 26px rgba(0, 0, 0, 0.24) !important;
+  box-sizing: border-box !important;
+}
+
+/* Optical edge-weighted frost: outer edges blur more than the clear center */
+:root[data-gg-active="true"] .html5-video-player .ytp-chrome-bottom::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  backdrop-filter: blur(11px) saturate(160%);
+  -webkit-backdrop-filter: blur(11px) saturate(160%);
+  -webkit-mask-image: radial-gradient(ellipse 84% 68% at 50% 50%, transparent 45%, black 100%);
+  mask-image: radial-gradient(ellipse 84% 68% at 50% 50%, transparent 45%, black 100%);
+}
+
+:root[data-gg-active="true"] .html5-video-player .ytp-gradient-bottom {
+  display: none !important;
+}
+
+:root[data-gg-active="true"] .html5-video-player .ytp-progress-bar-container {
+  position: relative !important;
+  top: auto !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: auto !important;
+  width: 100% !important;
+  height: 10px !important;
+  margin: 0 0 2px 0 !important;
+  z-index: 40 !important;
+}
+
+:root[data-gg-active="true"] .html5-video-player .ytp-progress-bar-padding {
+  height: 10px !important;
+}
+
+:root[data-gg-active="true"] .html5-video-player .ytp-progress-bar {
+  width: 100% !important;
+  height: 9px !important;
+  overflow: visible !important;
+  transform: none !important;
+}
+
+:root[data-gg-active="true"] .html5-video-player .ytp-progress-list {
+  width: 100% !important;
+  height: 9px !important;
+  border-radius: 9999px !important;
+  overflow: hidden !important;
+  transform: none !important;
+}
+
+:root[data-gg-active="true"] .html5-video-player .ytp-chapters-container,
+:root[data-gg-active="true"] .html5-video-player .ytp-chapter-hover-container {
+  height: 100% !important;
+  margin-right: 0 !important;
+  border-radius: 0 !important;
+}
+
+:root[data-gg-active="true"] .html5-video-player .ytp-play-progress,
+:root[data-gg-active="true"] .html5-video-player .ytp-load-progress,
+:root[data-gg-active="true"] .html5-video-player .ytp-hover-progress {
+  height: 100% !important;
+  border-radius: 0 !important;
+}
+
+:root[data-gg-active="true"] .html5-video-player .ytp-progress-list > .ytp-play-progress {
+  border-radius: 9999px 0 0 9999px !important;
+}
+
+/* Horizontal pill red scrubber thumb synced flush with play progress */
+:root[data-gg-active="true"] .html5-video-player .ytp-scrubber-container {
+  top: -2px !important;
+}
+
+:root[data-gg-active="true"] .html5-video-player .ytp-scrubber-button {
+  width: 22px !important;
+  height: 13px !important;
+  margin-left: -11px !important;
+  margin-top: 0 !important;
+  border-radius: 9999px !important;
+  transform: scale(1) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 2px 8px rgba(0, 0, 0, 0.45) !important;
+}
+
+:root[data-gg-active="true"] .html5-video-player .ytp-chrome-controls {
+  margin-top: 0 !important;
+  height: 48px !important;
+  line-height: 48px !important;
+}
+
+/* YouTube 3-line hamburger drawer (Liquid Glass Clear Mode ONLY when [opened]) */
+:root[data-gg-active="true"][data-gg-adapter="youtube"] tp-yt-app-drawer:not([opened]) #contentContainer {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  border-right: none !important;
+}
+
+/* Strip opaque YouTube inner backgrounds so the glass layer underneath actually shows through */
+:root[data-gg-active="true"][data-gg-adapter="youtube"] tp-yt-app-drawer[opened] :is(
+  #guide-wrapper,
+  #guide-content,
+  #guide-inner-content,
+  #guide-renderer,
+  #sections,
+  #footer,
+  #header,
+  ytd-guide-renderer,
+  ytd-guide-section-renderer,
+  ytd-guide-collapsible-section-entry-renderer
+) {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+:root[data-gg-active="true"][data-gg-adapter="youtube"] tp-yt-app-drawer[opened] #contentContainer {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(16, 22, 34, 0.22) 55%,
+    rgba(255, 255, 255, 0.05) 100%
+  ) !important;
+  background-color: rgba(16, 22, 34, 0.22) !important;
+  backdrop-filter: blur(9px) saturate(155%) brightness(1.04) !important;
+  -webkit-backdrop-filter: blur(9px) saturate(155%) brightness(1.04) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.26) !important;
+  box-shadow:
+    inset -1px 0 0 rgba(255, 255, 255, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    12px 0 36px rgba(0, 0, 0, 0.28) !important;
+}
+
+:root[data-gg-active="true"][data-gg-adapter="youtube"][data-gg-theme="light"] tp-yt-app-drawer[opened] #contentContainer {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.38) 0%,
+    rgba(255, 255, 255, 0.18) 55%,
+    rgba(255, 255, 255, 0.30) 100%
+  ) !important;
+  background-color: rgba(255, 255, 255, 0.24) !important;
+  border-right: 1px solid rgba(20, 24, 34, 0.16) !important;
+}
+
+/* Override Auto-Guard opaque scrim on the opened YouTube drawer so it stays Clear Mode */
+:root[data-gg-active="true"][data-gg-adapter="youtube"] tp-yt-app-drawer[opened] [data-gg-glass="guard"] {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(16, 22, 34, 0.24) 55%,
+    rgba(255, 255, 255, 0.05) 100%
+  ) !important;
+  backdrop-filter: blur(9px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(9px) saturate(155%) !important;
+}
+
+/* Remove unwanted stray vertical lines/borders on YouTube mini-guide rail */
+:root[data-gg-active="true"][data-gg-adapter="youtube"] ytd-mini-guide-renderer,
+:root[data-gg-active="true"][data-gg-adapter="youtube"] ytd-mini-guide-entry-renderer,
+:root[data-gg-active="true"][data-gg-adapter="youtube"] ytd-guide-entry-renderer {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Outer Ambient Glow — strictly behind the player */
+.gg-ambient-glow {
+  position: absolute;
+  inset: -14px;
+  border-radius: calc(var(--gg-radius-card, 18px) + 14px);
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse at center,
+    var(--gg-glow-color, var(--gg-accent, #409cff)) 0%,
+    transparent 72%
+  );
+  filter: blur(28px);
+  opacity: 0.34;
+  transition: opacity 0.45s ease, background 0.6s ease;
+}
+
+:root[data-gg-theme="light"] .gg-ambient-glow {
+  opacity: 0.26;
+}
+
+[data-gg-video-shell="true"].gg-glow-off .gg-ambient-glow,
+[data-gg-video-shell="true"]:fullscreen .gg-ambient-glow,
+[data-gg-video-shell="true"].gg-is-fullscreen .gg-ambient-glow {
+  opacity: 0 !important;
+}
+
+/* Floating Liquid Glass Pill Controller (for bare HTML5 <video> only) */
+.gg-video-pill {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translate(-50%, 6px);
+  z-index: 2147483600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: min(360px, calc(100% - 28px));
+  max-width: min(560px, calc(100% - 24px));
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: var(--gg-glass-bg-elevated, rgba(28, 34, 48, 0.42));
+  backdrop-filter: blur(7px) saturate(145%);
+  -webkit-backdrop-filter: blur(7px) saturate(145%);
+  border: 1px solid var(--gg-glass-border-outer, rgba(255, 255, 255, 0.22));
+  box-shadow:
+    inset 0 1px 0 var(--gg-glass-highlight, rgba(255, 255, 255, 0.42)),
+    0 12px 32px rgba(0, 0, 0, 0.28);
+  color: #f5f7fc;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable", "Segoe UI", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+:root[data-gg-theme="light"] .gg-video-pill {
+  color: #141822;
+}
+
+[data-gg-video-shell="true"]:hover .gg-video-pill,
+[data-gg-video-shell="true"]:focus-within .gg-video-pill,
+.gg-video-pill.gg-pill-pinned {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+.gg-pill-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.gg-pill-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: scale(1.06);
+}
+
+:root[data-gg-theme="light"] .gg-pill-btn:hover {
+  background: rgba(20, 24, 34, 0.1);
+}
+
+.gg-pill-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  pointer-events: none;
+}
+
+.gg-pill-time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  opacity: 0.9;
+  min-width: 34px;
+  text-align: center;
+}
+
+.gg-pill-scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  min-width: 80px;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.28);
+  outline: none;
+  cursor: pointer;
+  accent-color: var(--gg-accent, #409cff);
+}
+
+:root[data-gg-theme="light"] .gg-pill-scrubber {
+  background: rgba(20, 24, 34, 0.2);
+}
+
+.gg-pill-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gg-accent, #409cff);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 2px 6px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .gg-video-pill,
+  :root[data-gg-active="true"] .html5-video-player .ytp-chrome-bottom,
+  :root[data-gg-active="true"] .html5-video-player .ytp-chrome-bottom::after,
+  :root[data-gg-active="true"][data-gg-adapter="youtube"] tp-yt-app-drawer #contentContainer {
+    background: rgba(12, 16, 24, 0.88) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gg-ambient-glow,
+  .gg-video-pill {
+    transition: none !important;
+  }
+  .gg-ambient-glow {
+    opacity: 0 !important;
+  }
+}

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A6FA5" />
+      <stop offset="28%" stop-color="#9B8EA9" />
+      <stop offset="52%" stop-color="#E7A17A" />
+      <stop offset="72%" stop-color="#F6C28B" />
+      <stop offset="100%" stop-color="#FCE4C4" />
+    </linearGradient>
+    <radialGradient id="sun" cx="62%" cy="56%" r="32%">
+      <stop offset="0%" stop-color="#FFF7E4" stop-opacity="0.95" />
+      <stop offset="30%" stop-color="#FFD296" stop-opacity="0.65" />
+      <stop offset="70%" stop-color="#E07A2E" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#E07A2E" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="water" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E5A27B" />
+      <stop offset="25%" stop-color="#B87D7B" />
+      <stop offset="60%" stop-color="#5B6180" />
+      <stop offset="100%" stop-color="#2E3B57" />
+    </linearGradient>
+    <linearGradient id="mist" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFF4E6" stop-opacity="0.15" />
+      <stop offset="45%" stop-color="#FFE7CC" stop-opacity="0.48" />
+      <stop offset="100%" stop-color="#FFF4E6" stop-opacity="0.1" />
+    </linearGradient>
+    <linearGradient id="tower" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A63A2B" />
+      <stop offset="50%" stop-color="#D4573B" />
+      <stop offset="100%" stop-color="#7E281E" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#sky)" />
+  <rect width="1920" height="1080" fill="url(#sun)" />
+  <circle cx="1190" cy="605" r="78" fill="#FFF4D8" opacity="0.92" />
+
+  <!-- Distant Coastal Hills -->
+  <path d="M0 680 Q280 570 620 625 Q900 660 1160 635 Q1480 585 1920 640 L1920 720 L0 720 Z" fill="#6F596E" opacity="0.45" />
+  <path d="M0 695 Q360 615 740 655 Q1120 690 1510 620 Q1760 595 1920 635 L1920 725 L0 725 Z" fill="#4E4259" opacity="0.62" />
+
+  <!-- Bay Water -->
+  <rect x="0" y="705" width="1920" height="375" fill="url(#water)" />
+  <ellipse cx="1190" cy="740" rx="220" ry="26" fill="#FFE2B3" opacity="0.42" />
+  <ellipse cx="1190" cy="785" rx="160" ry="18" fill="#FFD39B" opacity="0.28" />
+  <ellipse cx="1190" cy="835" rx="115" ry="12" fill="#F6B980" opacity="0.18" />
+
+  <!-- Golden Gate Bridge Back Span & Deck -->
+  <rect x="0" y="654" width="1920" height="12" fill="#8E2E23" />
+  <rect x="0" y="664" width="1920" height="4" fill="#4D1A15" opacity="0.8" />
+
+  <!-- Main Suspension Cables -->
+  <path d="M-40 656 Q270 590 540 318" fill="none" stroke="#B3402E" stroke-width="5" />
+  <path d="M540 318 Q960 635 1380 318" fill="none" stroke="#C84B36" stroke-width="6" />
+  <path d="M1380 318 Q1650 590 1960 656" fill="none" stroke="#B3402E" stroke-width="5" />
+
+  <!-- Vertical Suspender Ropes (Subtle) -->
+  <g stroke="#B3402E" stroke-width="1.5" opacity="0.5">
+    <line x1="620" y1="382" x2="620" y2="656" />
+    <line x1="680" y1="428" x2="680" y2="656" />
+    <line x1="740" y1="464" x2="740" y2="656" />
+    <line x1="800" y1="490" x2="800" y2="656" />
+    <line x1="860" y1="506" x2="860" y2="656" />
+    <line x1="920" y1="513" x2="920" y2="656" />
+    <line x1="980" y1="514" x2="980" y2="656" />
+    <line x1="1040" y1="508" x2="1040" y2="656" />
+    <line x1="1100" y1="492" x2="1100" y2="656" />
+    <line x1="1160" y1="466" x2="1160" y2="656" />
+    <line x1="1220" y1="430" x2="1220" y2="656" />
+    <line x1="1280" y1="384" x2="1280" y2="656" />
+  </g>
+
+  <!-- Left Tower -->
+  <g fill="url(#tower)">
+    <rect x="524" y="305" width="14" height="405" rx="2" />
+    <rect x="556" y="305" width="14" height="405" rx="2" />
+    <rect x="524" y="346" width="46" height="14" />
+    <rect x="524" y="426" width="46" height="12" />
+    <rect x="524" y="504" width="46" height="12" />
+    <rect x="524" y="582" width="46" height="12" />
+    <rect x="518" y="694" width="58" height="22" rx="3" fill="#4B2220" />
+  </g>
+
+  <!-- Right Tower -->
+  <g fill="url(#tower)">
+    <rect x="1364" y="305" width="14" height="405" rx="2" />
+    <rect x="1396" y="305" width="14" height="405" rx="2" />
+    <rect x="1364" y="346" width="46" height="14" />
+    <rect x="1364" y="426" width="46" height="12" />
+    <rect x="1364" y="504" width="46" height="12" />
+    <rect x="1364" y="582" width="46" height="12" />
+    <rect x="1358" y="694" width="58" height="22" rx="3" fill="#4B2220" />
+  </g>
+
+  <!-- Soft Atmospheric Fog Band -->
+  <ellipse cx="960" cy="688" rx="1150" ry="42" fill="url(#mist)" />
+  <ellipse cx="420" cy="705" rx="520" ry="24" fill="#FFF3E4" opacity="0.22" />
+  <ellipse cx="1520" cy="698" rx="560" ry="26" fill="#FFE6C8" opacity="0.2" />
+</svg>

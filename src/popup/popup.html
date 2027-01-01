@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id" data-gg-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Golden Gate Liquid Glass</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="shell" aria-label="Pengaturan Golden Gate Liquid Glass">
+      <header class="header">
+        <div class="brand">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <div>
+            <h1>Golden Gate</h1>
+            <p class="subtitle">Liquid Glass &middot; Clear Mode</p>
+          </div>
+        </div>
+        <span class="version-pill">v0.1</span>
+      </header>
+
+      <section class="glass-card" aria-labelledby="mode-label">
+        <div class="section-head">
+          <span id="mode-label" class="section-title">Appearance Mode</span>
+          <span id="effective-mode-badge" class="meta-pill">Auto</span>
+        </div>
+        <div class="segmented" role="radiogroup" aria-label="Appearance Mode">
+          <button type="button" class="seg-btn" data-mode="auto" role="radio" aria-checked="true">
+            Auto
+          </button>
+          <button type="button" class="seg-btn" data-mode="light" role="radio" aria-checked="false">
+            Light
+          </button>
+          <button type="button" class="seg-btn" data-mode="dark" role="radio" aria-checked="false">
+            Dark
+          </button>
+        </div>
+      </section>
+
+      <section class="glass-card" aria-labelledby="domain-label">
+        <div class="row-between">
+          <div class="domain-info">
+            <span id="domain-label" class="section-title">Situs Aktif</span>
+            <span id="current-domain" class="domain-text">Memeriksa tab...</span>
+          </div>
+          <label class="switch" title="Nonaktifkan Liquid Glass pada domain ini">
+            <input type="checkbox" id="domain-override-toggle" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <p id="domain-status" class="helper-text">
+          Global Glass Injection aktif pada situs ini.
+        </p>
+      </section>
+
+      <section class="glass-card" aria-labelledby="accent-label">
+        <div class="section-head">
+          <span id="accent-label" class="section-title">Accent Color</span>
+          <button type="button" id="accent-auto-btn" class="link-pill">
+            Auto Wallpaper
+          </button>
+        </div>
+        <div id="accent-swatches" class="swatches" role="group" aria-label="Preset Warna Aksen"></div>
+        <label class="custom-color-row" for="custom-accent-input">
+          <span>Warna kustom</span>
+          <input type="color" id="custom-accent-input" value="#0A84FF" />
+        </label>
+      </section>
+
+      <section class="glass-card toggles-card" aria-label="Pengaman dan Video">
+        <div class="row-between">
+          <div>
+            <span class="section-title">Auto-Guard</span>
+            <p class="helper-text">Jaga kontras teks &amp; batas blur GPU</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="auto-guard-toggle" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="divider"></div>
+        <div class="row-between">
+          <div>
+            <span class="section-title">Video Ambient Glow</span>
+            <p class="helper-text">Pendaran tepi halus di luar frame video</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="ambient-glow-toggle" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span id="save-toast" class="save-toast" aria-live="polite">Tersimpan</span>
+      </footer>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
